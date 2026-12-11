@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$100 Words</title>
+<meta name="description" content="A=$1, B=$2 ... Z=$26. Find words worth exactly $100.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f2b705'/><text x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23101814'>$</text></svg>">
+<style>
+:root{--bg:#0e1512;--panel:#151f1a;--panel2:#1b2722;--line:#26352e;--text:#eef3ef;--muted:#93a39a;--gold:#f2b705;--gold2:#ffd54a;--green:#3ddc84;--red:#ff6b6b;--blue:#7cc4ff}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(1200px 600px at 50% -200px,#1d2b24 0%,var(--bg) 60%);color:var(--text);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:rgba(14,21,18,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em}
+.logo b{display:grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--gold);color:#101814}
+.logo span{color:var(--gold)}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav button{background:none;border:0;color:var(--muted);padding:7px 12px;border-radius:8px;font-weight:600}
+nav button.on{background:#20402f;color:var(--text)}
+main{max-width:960px;margin:0 auto;padding:28px 16px 80px}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:8px 0 8px;text-align:center;letter-spacing:-.03em}
+h1 em{font-style:normal;color:var(--gold)}
+.sub{color:var(--muted);text-align:center;margin:0 auto 24px;max-width:560px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.row{display:flex;gap:10px}
+input#word{flex:1;min-width:0;background:var(--panel2);border:2px solid var(--line);color:var(--text);border-radius:12px;padding:14px 16px;font-size:20px;font-weight:600;letter-spacing:.04em;outline:none;text-transform:lowercase}
+input#word:focus{border-color:var(--gold)}
+.btn{background:var(--gold);color:#101814;border:0;border-radius:12px;padding:0 22px;font-weight:800}
+.btn:hover{background:var(--gold2)}
+.ghost{background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-weight:600}
+.ghost:hover{border-color:var(--gold)}
+.receipt{display:flex;flex-wrap:wrap;gap:6px;min-height:58px;margin:16px 0 10px}
+.tile{width:44px;border-radius:9px;background:var(--panel2);border:1px solid var(--line);text-align:center;padding:5px 0;animation:pop .15s ease}
+.tile .l{font-weight:800;text-transform:uppercase}
+.tile .v{font-size:12px;color:var(--gold)}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.meter{height:12px;background:var(--panel2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#c48f00,var(--gold));transition:width .2s,background .2s}
+.meter.over i{background:var(--red)}
+.meter.hit i{background:var(--green)}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:8px}
+.total .amt{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.msg{min-height:26px;margin-top:6px;font-weight:600}
+.ok{color:var(--green)}.bad{color:var(--red)}.info{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:99px;padding:3px 10px;font-size:13px}
+button.chip:hover{color:var(--text);border-color:var(--gold)}
+.chip.c{color:var(--gold);border-color:#5a4a10}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:16px}
+h2{font-size:17px;margin:0 0 12px}
+.alpha{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.alpha div{background:var(--panel2);border-radius:8px;text-align:center;padding:4px 0;font-size:13px}
+.alpha div b{display:block;font-size:15px}
+.alpha div span{color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.stat{background:var(--panel2);border-radius:12px;padding:12px}
+.stat b{display:block;font-size:24px}
+.stat span{color:var(--muted);font-size:13px}
+.daily{display:grid;gap:10px}
+.clue{display:flex;align-items:center;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.clue.done{border-color:#1f6b42;background:#132a1f}
+.pattern{font-family:ui-monospace,Menlo,monospace;font-size:20px;letter-spacing:.25em;text-transform:uppercase}
+.clue .n{margin-left:auto;color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:13px}
+td.r,th.r{text-align:right}
+.hidden{display:none}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:#101814;font-weight:800;padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.confetti i{position:absolute;top:-10px;font-size:20px;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.2}}
+.namebox{display:flex;gap:8px;margin-bottom:14px}
+.namebox input{flex:1;background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:8px 12px;font:inherit}
+footer{color:var(--muted);text-align:center;font-size:13px;padding:24px}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="logo"><b>$</b><span style="color:var(--text)">100<span>$</span>Words</span></div>
+  <nav>
+    <button data-tab="play" class="on">Play</button>
+    <button data-tab="daily">Daily</button>
+    <button data-tab="collection">Collection</button>
+    <button data-tab="board">Leaderboard</button>
+  </nav>
+</div></header>
+
+<main>
+<section id="play">
+  <h1>Find words worth exactly <em>$100</em></h1>
+  <p class="sub">A=$1, B=$2 … Z=$26. Type a word and watch the bill add up. Hit $100 on the nose to bank it.</p>
+  <div class="card">
+    <div class="row">
+      <input id="word" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word…" maxlength="24">
+      <button class="btn" id="check">Check</button>
+    </div>
+    <div class="receipt" id="receipt"></div>
+    <div class="meter" id="meter"><i></i></div>
+    <div class="total"><span class="muted small" id="gap">$100 to go</span><span class="amt" id="amt">$0</span></div>
+    <div class="msg" id="msg"></div>
+    <div class="chips" id="hintrow">
+      <button class="chip" id="hintBtn">Hint: a common $100 word</button>
+      <button class="chip" id="fixBtn" disabled style="display:none"></button>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="card">
+      <h2>Your bank</h2>
+      <div class="stats">
+        <div class="stat"><b id="sFound">0</b><span>$100 words found</span></div>
+        <div class="stat"><b id="sCommon">0/249</b><span>common words found</span></div>
+        <div class="stat"><b id="sLong">–</b><span>longest find</span></div>
+        <div class="stat"><b id="sShort">–</b><span>shortest find</span></div>
+      </div>
+      <div class="chips" id="recent"></div>
+    </div>
+    <div class="card">
+      <h2>Price list</h2>
+      <div class="alpha" id="alpha"></div>
+    </div>
+  </div>
+</section>
+
+<section id="daily" class="hidden">
+  <h1>Today's <em>five</em></h1>
+  <p class="sub" id="dailySub">Five common $100 words, same for everyone today. Each clue shows the length and a few letters. Solve them in Play or right here.</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:14px">
+      <input id="dword" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Guess a daily word…" style="flex:1;background:var(--panel2);border:2px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;font-size:18px;outline:none">
+      <button class="btn" id="dcheck">Guess</button>
+    </div>
+    <div class="daily" id="clues"></div>
+    <div class="msg" id="dmsg"></div>
+    <div class="row" style="justify-content:space-between;align-items:center;margin-top:8px">
+      <span class="muted small" id="streak"></span>
+      <button class="ghost" id="share">Share result</button>
+    </div>
+  </div>
+</section>
+
+<section id="collection" class="hidden">
+  <h1>Your <em>collection</em></h1>
+  <p class="sub">Every $100 word you've banked on this device. Gold ones are common words.</p>
+  <div class="card">
+    <div class="row" style="margin-bottom:12px;flex-wrap:wrap">
+      <button class="ghost" data-sort="recent">Newest</button>
+      <button class="ghost" data-sort="alpha">A–Z</button>
+      <button class="ghost" data-sort="len">Longest</button>
+      <span class="muted small" style="margin-left:auto;align-self:center" id="colCount"></span>
+    </div>
+    <div class="chips" id="colList"></div>
+  </div>
+</section>
+
+<section id="board" class="hidden">
+  <h1>Leader<em>board</em></h1>
+  <p class="sub">Ranked by unique $100 words found. Pick a name to post your bank.</p>
+  <div class="card">
+    <div class="namebox">
+      <input id="nick" maxlength="20" placeholder="Your name on the board">
+      <button class="btn" id="post" style="padding:0 16px">Post my score</button>
+    </div>
+    <div class="msg small" id="bmsg"></div>
+    <div class="grid" style="margin-top:0">
+      <div><h2>Players</h2><table><thead><tr><th>#</th><th>Name</th><th class="r">Words</th></tr></thead><tbody id="rows"><tr><td colspan="3" class="muted">Loading…</td></tr></tbody></table></div>
+      <div><h2>Recent finds</h2><div class="chips" id="feed"></div></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer>$100 Words · letter values A=1 to Z=26 · dictionary based on Webster's 2nd plus common inflections</footer>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+
+<script src="words.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const ALL=new Set(window.DOLLAR_WORDS), COMMON=new Set(window.COMMON_WORDS), CLIST=window.COMMON_WORDS;
+const val=c=>c.charCodeAt(0)-96;
+const price=w=>[...w].reduce((s,c)=>s+val(c),0);
+const clean=s=>s.toLowerCase().replace(/[^a-z]/g,'');
+const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem('dw_'+k))??d}catch{return d}},set:(k,v)=>localStorage.setItem('dw_'+k,JSON.stringify(v))};
+let found=store.get('found',[]); // [{w,t}]
+const foundSet=new Set(found.map(f=>f.w));
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),1800)}
+function confetti(){const c=$('#confetti');for(let i=0;i<28;i++){const s=document.createElement('i');s.textContent=['$','💵','✨','$'][i%4];s.style.left=Math.random()*100+'vw';s.style.animationDelay=Math.random()*.4+'s';c.appendChild(s);setTimeout(()=>s.remove(),2000)}}
+
+// tabs
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.tab));
+function show(t){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));['play','daily','collection','board'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==t));if(t==='board')loadBoard();if(t==='collection')renderCollection();if(t==='play')$('#word').focus();if(t==='daily')$('#dword').focus()}
+
+// price list
+$('#alpha').innerHTML=[...'abcdefghijklmnopqrstuvwxyz'].map(c=>`<div><b>${c.toUpperCase()}</b><span>$${val(c)}</span></div>`).join('');
+
+// live receipt
+const inp=$('#word');
+inp.addEventListener('input',()=>{const w=clean(inp.value);if(inp.value!==w)inp.value=w;render(w);$('#msg').textContent='';fixBtn.style.display='none'});
+inp.addEventListener('keydown',e=>{if(e.key==='Enter')check()});
+$('#check').onclick=check;
+function render(w){
+  $('#receipt').innerHTML=[...w].map(c=>`<div class="tile"><div class="l">${c}</div><div class="v">$${val(c)}</div></div>`).join('');
+  const p=price(w), m=$('#meter');
+  m.querySelector('i').style.width=Math.min(p,100)+'%';
+  m.classList.toggle('over',p>100);m.classList.toggle('hit',p===100);
+  $('#amt').textContent='$'+p;
+  $('#gap').textContent=p===100?'Exactly $100':p<100?`$${100-p} to go`:`$${p-100} over`;
+}
+const fixBtn=$('#fixBtn');
+function oneAway(w){ // a $100 word that differs from w by one letter (same length)
+  for(let i=0;i<w.length;i++)for(let k=0;k<26;k++){const c=String.fromCharCode(97+k);if(c===w[i])continue;const t=w.slice(0,i)+c+w.slice(i+1);if(ALL.has(t))return{t,i,c}}
+  return null}
+function check(){
+  const w=clean(inp.value);if(!w)return;
+  const p=price(w), msg=$('#msg');msg.className='msg';fixBtn.style.display='none';
+  if(p===100&&ALL.has(w)){
+    if(foundSet.has(w)){msg.classList.add('info');msg.textContent=`"${w}" is already in your bank.`}
+    else{bank(w);msg.classList.add('ok');msg.textContent=`Banked! "${w}" is worth exactly $100${COMMON.has(w)?' (common word)':''}.`;confetti();solveDaily(w)}
+  }else if(p===100){msg.classList.add('info');msg.textContent=`"${w}" adds to $100, but it isn't in the dictionary.`}
+  else{
+    msg.classList.add('bad');msg.textContent=p<100?`$${p}. You're $${100-p} short.`:`$${p}. That's $${p-100} over.`;
+    const f=oneAway(w);if(f){fixBtn.style.display='';fixBtn.disabled=false;fixBtn.textContent='A $100 word is one letter away. Show me';fixBtn.onclick=()=>{fixBtn.textContent=`Change letter ${f.i+1} to "${f.c.toUpperCase()}"`;fixBtn.disabled=true}}
+  }
+}
+function bank(w){found.unshift({w,t:Date.now()});foundSet.add(w);store.set('found',found);renderStats();scheduleSync()}
+function renderStats(){
+  $('#sFound').textContent=found.length;
+  $('#sCommon').textContent=`${found.filter(f=>COMMON.has(f.w)).length}/${CLIST.length}`;
+  const by=[...found].sort((a,b)=>b.w.length-a.w.length);
+  $('#sLong').textContent=by[0]?by[0].w:'–';$('#sShort').textContent=by.length?by[by.length-1].w:'–';
+  $('#recent').innerHTML=found.slice(0,12).map(f=>`<span class="chip ${COMMON.has(f.w)?'c':''}">${f.w}</span>`).join('')||'<span class="muted small">Nothing banked yet. Try "attitude".</span>';
+}
+$('#hintBtn').onclick=()=>{
+  const left=CLIST.filter(w=>!foundSet.has(w));if(!left.length)return toast('You found every common word!');
+  const w=left[Math.floor(Math.random()*left.length)];
+  $('#msg').className='msg info';$('#msg').textContent=`Try a ${w.length}-letter word starting with "${w[0].toUpperCase()}" and ending with "${w.at(-1).toUpperCase()}".`;
+};
+
+// daily
+function dayNum(){const d=new Date();return Math.floor((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,0,1))/864e5)}
+function rng(seed){return()=>{seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}}
+function dailyWords(){const r=rng(dayNum()*7919+17),pool=[...CLIST],out=[];while(out.length<5){out.push(pool.splice(Math.floor(r()*pool.length),1)[0])}return out}
+function pattern(w,r){const idx=new Set([0]);while(idx.size<Math.max(2,Math.ceil(w.length/3)))idx.add(Math.floor(r()*w.length));return[...w].map((c,i)=>idx.has(i)?c:'_').join('')}
+const DW=dailyWords(), DKEY='daily_'+dayNum();
+let dsolved=store.get(DKEY,[]);
+function renderDaily(){
+  const r=rng(dayNum()*31+5);
+  $('#clues').innerHTML=DW.map((w,i)=>{const done=dsolved.includes(w);return `<div class="clue ${done?'done':''}"><span class="pattern">${done?w:pattern(w,r)}</span><span class="n">${done?'✓ solved':w.length+' letters'}</span></div>`}).join('');
+  const st=store.get('streak',{n:0,last:-1});
+  $('#streak').textContent=`${dsolved.length}/5 today · streak ${st.n} day${st.n===1?'':'s'}`;
+}
+function solveDaily(w){
+  if(!DW.includes(w)||dsolved.includes(w))return false;
+  dsolved.push(w);store.set(DKEY,dsolved);
+  if(dsolved.length===5){const st=store.get('streak',{n:0,last:-1});if(st.last!==dayNum()){st.n=st.last===dayNum()-1?st.n+1:1;st.last=dayNum();store.set('streak',st)}toast('All five solved!')}
+  renderDaily();return true}
+function dguess(){
+  const w=clean($('#dword').value);if(!w)return;const m=$('#dmsg');m.className='msg';
+  if(DW.includes(w)){if(!foundSet.has(w))bank(w);solveDaily(w);m.classList.add('ok');m.textContent=`"${w}" is one of today's five.`;confetti()}
+  else if(price(w)===100&&ALL.has(w)){if(!foundSet.has(w))bank(w);m.classList.add('info');m.textContent=`$100, and banked, but not one of today's five.`}
+  else{m.classList.add('bad');m.textContent=`"${w}" is worth $${price(w)}.`}
+  $('#dword').value='';
+}
+$('#dcheck').onclick=dguess;$('#dword').addEventListener('keydown',e=>{if(e.key==='Enter')dguess()});
+$('#share').onclick=async()=>{const t=`$100 Words · Day ${dayNum()}\n${DW.map(w=>dsolved.includes(w)?'🟩':'⬛').join('')} ${dsolved.length}/5\n${found.length} words banked\n${location.origin}`;try{await navigator.clipboard.writeText(t);toast('Copied to clipboard')}catch{prompt('Copy this:',t)}};
+
+// collection
+let sortMode='recent';
+document.querySelectorAll('[data-sort]').forEach(b=>b.onclick=()=>{sortMode=b.dataset.sort;renderCollection()});
+function renderCollection(){
+  let l=[...found];if(sortMode==='alpha')l.sort((a,b)=>a.w.localeCompare(b.w));if(sortMode==='len')l.sort((a,b)=>b.w.length-a.w.length);
+  $('#colCount').textContent=`${found.length} of ${ALL.size.toLocaleString()} possible`;
+  $('#colList').innerHTML=l.map(f=>`<span class="chip ${COMMON.has(f.w)?'c':''}">${f.w}</span>`).join('')||'<span class="muted small">Nothing yet.</span>';
+}
+
+// leaderboard
+let pid=store.get('pid',null);if(!pid){pid=crypto.randomUUID();store.set('pid',pid)}
+$('#nick').value=store.get('nick','');
+let syncT;function scheduleSync(){if(!store.get('nick',''))return;clearTimeout(syncT);syncT=setTimeout(sync,1500)}
+async function sync(){
+  const name=store.get('nick','');if(!name)return;
+  try{const r=await fetch('/api/submit',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:pid,name,words:found.map(f=>f.w)})});return r.ok}catch{return false}}
+$('#post').onclick=async()=>{
+  const n=$('#nick').value.trim().slice(0,20);if(!n){$('#bmsg').textContent='Pick a name first.';return}
+  store.set('nick',n);$('#bmsg').className='msg small info';$('#bmsg').textContent='Posting…';
+  const ok=await sync();$('#bmsg').textContent=ok?'Posted. Your score updates automatically as you bank words.':'Could not reach the leaderboard. Your words are still saved on this device.';loadBoard()};
+async function loadBoard(){
+  try{const r=await fetch('/api/leaderboard');const d=await r.json();
+    $('#rows').innerHTML=d.players.length?d.players.map((p,i)=>`<tr${p.you?' style="color:var(--gold)"':''}><td>${i+1}</td><td>${esc(p.name)}</td><td class="r">${p.count}</td></tr>`).join(''):'<tr><td colspan="3" class="muted">No players yet. Be the first.</td></tr>';
+    $('#feed').innerHTML=d.recent.map(x=>`<span class="chip ${COMMON.has(x.w)?'c':''}" title="${esc(x.name)}">${x.w}</span>`).join('')||'<span class="muted small">No words yet.</span>';
+  }catch{$('#rows').innerHTML='<tr><td colspan="3" class="muted">Leaderboard is offline right now.</td></tr>'}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+
+render('');renderStats();renderDaily();inp.focus();
+</script>
+</body>
+</html>
