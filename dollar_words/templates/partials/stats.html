@@ -1,0 +1,8 @@
+<h2>Your bank</h2>
+<div class="stats">
+  <div class="stat"><b>{{ count }}</b><span>$100 words found</span></div>
+  <div class="stat"><b>{{ common }}/{{ wl.common | length }}</b><span>common words found</span></div>
+  <div class="stat"><b>{{ longest }}</b><span>longest find</span></div>
+  <div class="stat"><b>{{ shortest }}</b><span>shortest find</span></div>
+</div>
+<div class="chips">{% set words = recent %}{% include "partials/chips.html" %}</div>

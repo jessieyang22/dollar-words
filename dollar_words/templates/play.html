@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Find words worth exactly <em>$100</em></h1>
+<p class="sub">A=$1, B=$2 … Z=$26. Type a word and watch the bill add up. Hit $100 on the nose to bank it.</p>
+<div class="card">
+  <form class="row" hx-post="/play/check" hx-target="#result" hx-swap="outerHTML">
+    <input class="word" name="word" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Type a word…" maxlength="24"
+      hx-post="/play/receipt" hx-trigger="input changed delay:40ms" hx-target="#receipt" hx-swap="outerHTML" hx-sync="this:replace">
+    <button class="btn">Check</button>
+  </form>
+  {% include "partials/receipt.html" %}
+  <div id="result" class="msg"></div>
+  <div class="chips"><button class="chip" hx-post="/play/hint" hx-target="#result" hx-swap="outerHTML">Hint: a common $100 word</button></div>
+</div>
+<div class="grid">
+  <div class="card" hx-post="/play/stats" hx-trigger="load, dw-refresh from:body"><h2>Your bank</h2></div>
+  <div class="card">
+    <h2>Price list</h2>
+    <div class="alpha">{% for c, v in letters %}<div><b>{{ c }}</b><span>${{ v }}</span></div>{% endfor %}</div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,2 @@
+<div class="daily">{% for c in clues %}<div class="clue{% if c.solved %} done{% endif %}"><span class="pattern">{{ c.text }}</span><span class="n">{{ c.note }}</span></div>{% endfor %}</div>
+<p class="muted small">{{ line }}</p>

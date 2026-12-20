@@ -1,0 +1,6 @@
+<div id="receipt">
+  <div class="receipt">{% for c, v in r.tiles %}<div class="tile"><div class="l">{{ c }}</div><div class="v">${{ v }}</div></div>{% endfor %}</div>
+  <div class="meter {{ r.state }}"><i style="width:{{ r.width }}%"></i></div>
+  <div class="total"><span class="muted small">{{ r.gap }}</span><span class="amt">${{ r.total }}</span></div>
+</div>
+{% if clear_result %}<div id="result" class="msg" hx-swap-oob="true"></div>{% endif %}

@@ -1,0 +1,6 @@
+<div id="{{ target or 'result' }}" class="msg {{ v.kind if v else '' }}">
+  {{ v.message if v else '' }}
+  {% if v and v.near_miss %}
+  <div class="chips"><button class="chip" hx-post="/play/fix" hx-vals='{{ {"word": v.word} | tojson }}' hx-swap="outerHTML">A $100 word is one letter away. Show me</button></div>
+  {% endif %}
+</div>

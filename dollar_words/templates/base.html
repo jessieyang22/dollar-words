@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>$100 Words</title>
+<meta name="description" content="A=$1, B=$2 ... Z=$26. Find words worth exactly $100.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23f2b705'/><text x='16' y='23' font-size='20' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23101814'>$</text></svg>">
+<link rel="stylesheet" href="/static/style.css">
+<script src="https://unpkg.com/htmx.org@2.0.4" integrity="sha384-HGfztofotfshcF7+8n44JQL2oJmowVChPTg48S+jvZoztPfvwD79OC/LTtG6dMp+" crossorigin="anonymous"></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body hx-boost="true">
+<header><div class="bar">
+  <div class="logo"><b>$</b><span style="color:var(--text)">100<span>$</span>Words</span></div>
+  <nav>{% for key, href, label in tabs %}<a href="{{ href }}"{% if key == tab %} class="on"{% endif %}>{{ label }}</a>{% endfor %}</nav>
+</div></header>
+<main>{% block main %}{% endblock %}</main>
+<footer>$100 Words · letter values A=1 to Z=26 · dictionary based on Webster's 2nd plus common inflections</footer>
+<div class="toast" id="toast"></div>
+<div class="confetti" id="confetti"></div>
+</body>
+</html>

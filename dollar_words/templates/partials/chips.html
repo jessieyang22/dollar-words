@@ -1,0 +1,1 @@
+{% for w in words %}<span class="chip{% if wl.is_common(w) %} c{% endif %}">{{ w }}</span>{% else %}<span class="muted small">{{ empty or 'Nothing banked yet. Try "attitude".' }}</span>{% endfor %}

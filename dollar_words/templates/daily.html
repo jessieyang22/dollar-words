@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Today's <em>five</em></h1>
+<p class="sub">Five common $100 words, same for everyone today. Each clue shows the length and a few letters. Solve them in Play or right here.</p>
+<div class="card">
+  <form class="row" style="margin-bottom:14px" hx-post="/daily/guess" hx-target="#dmsg" hx-swap="outerHTML" hx-on::after-request="this.reset()">
+    <input class="word" name="word" autofocus autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Guess a daily word…" maxlength="24">
+    <button class="btn">Guess</button>
+  </form>
+  <div hx-post="/daily/clues" hx-trigger="load, dw-refresh from:body"><div class="daily"></div></div>
+  <div id="dmsg" class="msg"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:8px">
+    <button class="ghost" hx-post="/daily/share" hx-swap="none">Share result</button>
+  </div>
+</div>
+{% endblock %}

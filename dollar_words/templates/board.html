@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Leader<em>board</em></h1>
+<p class="sub">Ranked by unique $100 words found. Pick a name to post your bank.</p>
+<div class="card">
+  <form class="namebox" hx-post="/board/post" hx-target="#bmsg" hx-swap="outerHTML">
+    <input id="nick" name="nick" maxlength="20" placeholder="Your name on the board">
+    <button class="btn" style="padding:0 16px">Post my score</button>
+  </form>
+  <div id="bmsg" class="msg small"></div>
+  <div hx-post="/board/table" hx-trigger="load, dw-refresh from:body">
+    <p class="muted">Loading…</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,8 @@
+{% if data is none %}<p class="muted">Leaderboard is offline right now.</p>{% else %}
+<div class="grid" style="margin-top:0">
+  <div><h2>Players</h2><table><thead><tr><th>#</th><th>Name</th><th class="r">Words</th></tr></thead><tbody>
+  {% for p in data.players %}<tr{% if p.you %} style="color:var(--gold)"{% endif %}><td>{{ p.rank }}</td><td>{{ p.name }}</td><td class="r">{{ p.count }}</td></tr>
+  {% else %}<tr><td colspan="3" class="muted">No players yet. Be the first.</td></tr>{% endfor %}
+  </tbody></table></div>
+  <div><h2>Recent finds</h2><div class="chips">{% for x in data.recent %}<span class="chip{% if wl.is_common(x.w) %} c{% endif %}" title="{{ x.name }}">{{ x.w }}</span>{% else %}<span class="muted small">No words yet.</span>{% endfor %}</div></div>
+</div>{% endif %}

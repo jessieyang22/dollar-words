@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>Your <em>collection</em></h1>
+<p class="sub">Every $100 word you've banked on this device. Gold ones are common words.</p>
+<div class="card">
+  <div class="row" style="margin-bottom:12px;flex-wrap:wrap">
+    {% for key, label in [("recent", "Newest"), ("alpha", "A–Z"), ("len", "Longest")] %}
+    <button class="ghost" hx-post="/collection/list" hx-vals='{"sort": "{{ key }}"}' hx-target="#col">{{ label }}</button>
+    {% endfor %}
+  </div>
+  <div id="col" hx-post="/collection/list" hx-trigger="load"></div>
+</div>
+{% endblock %}
